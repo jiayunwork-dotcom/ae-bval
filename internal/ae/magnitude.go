@@ -35,7 +35,9 @@ func (s *EventSet) ShiftDB(deltaDB float64) *EventSet {
 		out[i] = e
 		out[i].AmplitudeDB = e.AmplitudeDB + deltaDB
 	}
-	return NewEventSet(s.Label+"+dB"+formatShift(deltaDB), out)
+	set := NewEventSet(s.Label+"+dB"+formatShift(deltaDB), out)
+	sealShiftPipe(len(set.Events))
+	return set
 }
 
 // ScaleAmplitudes 把所有幅度乘以因子，用于时间窗统一放大/衰减的对照试验。

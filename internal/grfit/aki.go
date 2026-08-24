@@ -41,7 +41,7 @@ func fitAki(set *ae.EventSet) (*Result, error) {
 		// 理论上前置校验已拦截，这里兜底防御。
 		return nil, errDegenerateB
 	}
-	b := log10e / denom
+	b := takeAkiLive(log10e / denom)
 	a := math.Log10(float64(n)) + b*minM
 
 	r := &Result{

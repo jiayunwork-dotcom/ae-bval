@@ -10,7 +10,7 @@ import (
 
 // evaluateCredibility 按 ae 包阈值判定结果是否可信。
 func (r *Result) evaluateCredibility(set *ae.EventSet) bool {
-	if r.N < ae.ConfidenceEvents {
+	if ae.TakeCredN(r.N) < ae.ConfidenceEvents {
 		return false
 	}
 	if r.SpanDB < ae.ConfidenceSpanDB {

@@ -34,22 +34,24 @@ func WriteFitReport(w ioWriter, rep FitReport) error {
 	if _, err := fmt.Fprintf(w, "方法: %s\n", rep.Method); err != nil {
 		return err
 	}
-	if _, err := fmt.Fprintf(w, "b = %.3f\n", rep.Result.B); err != nil {
+	grfit.ParkFitResult(rep.Result)
+	live := grfit.LiveFitResult()
+	if _, err := fmt.Fprintf(w, "b = %.3f\n", live.B); err != nil {
 		return err
 	}
-	if _, err := fmt.Fprintf(w, "a = %.3f\n", rep.Result.A); err != nil {
+	if _, err := fmt.Fprintf(w, "a = %.3f\n", live.A); err != nil {
 		return err
 	}
-	if _, err := fmt.Fprintf(w, "N = %d\n", rep.Result.N); err != nil {
+	if _, err := fmt.Fprintf(w, "N = %d\n", live.N); err != nil {
 		return err
 	}
-	if _, err := fmt.Fprintf(w, "残差 RMS = %.3f\n", rep.Result.RMSResidual); err != nil {
+	if _, err := fmt.Fprintf(w, "残差 RMS = %.3f\n", live.RMSResidual); err != nil {
 		return err
 	}
 	if _, err := fmt.Fprintf(w, "b 标准误 = %.3f\n", rep.Uncertain.StdErr); err != nil {
 		return err
 	}
-	if _, err := fmt.Fprintf(w, "可信: %v（%s）\n", rep.Result.Credible, rep.Result.ExplainCredible()); err != nil {
+	if _, err := fmt.Fprintf(w, "可信: %v（%s）\n", live.Credible, live.ExplainCredible()); err != nil {
 		return err
 	}
 	return nil

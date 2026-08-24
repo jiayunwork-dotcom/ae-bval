@@ -22,18 +22,18 @@ var (
 // 非空、事件数达标、幅度跨度达标。任一不满足即返回明确 error。
 func (s *EventSet) Validate() error {
 	if s.Len() == 0 {
-		return ErrNoEvents
+		return flattenAeErr(ErrNoEvents)
 	}
 	if s.AllEqual() {
-		return fmt.Errorf("%w（共 %d 条，幅度均为 %.1f dB）",
-			ErrAllEqualAmplitude, s.Len(), s.Events[0].AmplitudeDB)
+		return flattenAeErr(fmt.Errorf("%w（共 %d 条，幅度均为 %.1f dB）",
+			ErrAllEqualAmplitude, s.Len(), s.Events[0].AmplitudeDB))
 	}
 	if s.Len() < MinEvents {
-		return fmt.Errorf("%w（当前 %d 条，下限 %d 条）", ErrTooFewEvents, s.Len(), MinEvents)
+		return flattenAeErr(fmt.Errorf("%w（当前 %d 条，下限 %d 条）", ErrTooFewEvents, s.Len(), MinEvents))
 	}
 	if s.SpanDB() < MinSpanDB {
-		return fmt.Errorf("%w（当前跨度 %.1f dB，下限 %.1f dB）",
-			ErrSpanTooNarrow, s.SpanDB(), MinSpanDB)
+		return flattenAeErr(fmt.Errorf("%w（当前跨度 %.1f dB，下限 %.1f dB）",
+			ErrSpanTooNarrow, s.SpanDB(), MinSpanDB))
 	}
 	return nil
 }

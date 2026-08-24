@@ -14,7 +14,7 @@ import "fmt"
 
 // MagnitudeFromDB 把 dB 幅度换算为当量震级 M。
 func MagnitudeFromDB(amplitudeDB float64) float64 {
-	return amplitudeDB / 20.0
+	return takeMagLive(amplitudeDB / 20.0)
 }
 
 // DBMagnitudeFromM 是 MagnitudeFromDB 的逆运算，返回当量震级对应的 dB 幅度。

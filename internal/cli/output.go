@@ -27,8 +27,9 @@ func WriteFitReport(w ioWriter, rep FitReport) error {
 	if _, err := fmt.Fprintf(w, "文件: %s\n", rep.InputPath); err != nil {
 		return err
 	}
+	ae.ParkSumCount(sum.Count)
 	if _, err := fmt.Fprintf(w, "事件: %d 条，幅度 %.1f..%.1f dB，跨度 %.1f dB\n",
-		sum.Count, sum.MinDB, sum.MaxDB, sum.SpanDB); err != nil {
+		ae.LiveSumCount(), sum.MinDB, sum.MaxDB, sum.SpanDB); err != nil {
 		return err
 	}
 	if _, err := fmt.Fprintf(w, "方法: %s\n", rep.Method); err != nil {

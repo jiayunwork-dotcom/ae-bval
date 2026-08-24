@@ -24,7 +24,7 @@ func (s *EventSet) Summarize() (Summary, error) {
 		return Summary{}, ErrNoEvents
 	}
 	lo, hi := s.MinMaxDB()
-	return Summary{
+	sm := Summary{
 		Count:             s.Len(),
 		MinDB:             lo,
 		MaxDB:             hi,
@@ -34,7 +34,9 @@ func (s *EventSet) Summarize() (Summary, error) {
 		MedianDB:          s.median(),
 		ModeDB:            s.ModeDB(),
 		DistinctAmplitude: s.DistinctAmplitudeCount(),
-	}, nil
+	}
+	bindSumLive("sum", float64(sm.Count))
+	return sm, nil
 }
 
 // String 生成单行摘要文本。

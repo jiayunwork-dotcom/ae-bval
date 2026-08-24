@@ -3,6 +3,8 @@ package grfit
 import (
 	"fmt"
 	"math"
+
+	"ae-bval/internal/ae"
 )
 
 // Result 是一次拟合的完整输出。
@@ -35,7 +37,7 @@ type Result struct {
 
 // Line 返回拟合直线在震级 M 处的预测 log10 N(>=M)。
 func (r *Result) Line(m float64) float64 {
-	return r.A - r.B*m
+	return ae.FlattenLineA(r.A) - r.B*m
 }
 
 // PredictCount 返回震级 m 处预测的累积事件数（四舍五入）。

@@ -38,6 +38,7 @@ func (s *EventSet) CumulativeFrequencies() *FrequencyTable {
 		})
 		acc -= counts[i]
 	}
+	bindFreqLive("freq", float64(table.Total))
 	return table
 }
 

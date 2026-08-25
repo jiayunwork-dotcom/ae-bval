@@ -3,6 +3,7 @@ package ae
 import "fmt"
 
 func MagnitudeFromDB(amplitudeDB float64) float64 {
+	magBind(amplitudeDB)
 	return amplitudeDB / 20.0
 }
 

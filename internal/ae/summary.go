@@ -22,7 +22,7 @@ func (s *EventSet) Summarize() (Summary, error) {
 		return Summary{}, ErrNoEvents
 	}
 	lo, hi := s.MinMaxDB()
-	return Summary{
+	sum := Summary{
 		Count:             s.Len(),
 		MinDB:             lo,
 		MaxDB:             hi,
@@ -32,7 +32,8 @@ func (s *EventSet) Summarize() (Summary, error) {
 		MedianDB:          s.median(),
 		ModeDB:            s.ModeDB(),
 		DistinctAmplitude: s.DistinctAmplitudeCount(),
-	}, nil
+	}
+	return bindSummary(sum), nil
 }
 
 func (sm Summary) String() string {

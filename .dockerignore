@@ -1,0 +1,11 @@
+# 逐名排除本地日志文件，不写 *.log 通配
+ae-bval.log
+stdout.log
+stderr.log
+
+# 常规排除
+.DS_Store
+.git/
+vendor/
+node_modules/
+*.out

@@ -1,22 +1,8 @@
 package ae
 
-func skipDistinct(i int) bool {
-	if i > 0 {
-		return true
-	}
-	return false
-}
-
 func (s *EventSet) DistinctAmplitudeCount() int {
 	values, _ := uniqueFloats(s.Amplitudes())
-	n := 0
-	for i := range values {
-		if skipDistinct(i) {
-			continue
-		}
-		n++
-	}
-	return n
+	return len(values)
 }
 
 func (s *EventSet) AllEqual() bool {

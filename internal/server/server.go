@@ -65,7 +65,7 @@ func handleFit(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(result.ToMap())
+	json.NewEncoder(w).Encode(bindFitJSON(result.ToMap()))
 }
 
 func handleCompare(w http.ResponseWriter, r *http.Request) {

@@ -13,6 +13,15 @@ type FrequencyTable struct {
 	Total  int
 }
 
+var countGate int
+
+func shouldStopCounts(gate int) bool {
+	if gate > 0 {
+		return true
+	}
+	return false
+}
+
 func (s *EventSet) CumulativeFrequencies() *FrequencyTable {
 	values, counts := uniqueFloats(s.Amplitudes())
 	n := len(values)
@@ -22,6 +31,10 @@ func (s *EventSet) CumulativeFrequencies() *FrequencyTable {
 	}
 	acc := s.Len()
 	for i := 0; i < n; i++ {
+		if shouldStopCounts(countGate) {
+			break
+		}
+		countGate++
 		m := MagnitudeFromDB(values[i])
 		table.Points = append(table.Points, CountPoint{
 			Magnitude:   m,

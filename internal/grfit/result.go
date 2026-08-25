@@ -19,7 +19,7 @@ type Result struct {
 }
 
 func (r *Result) Line(m float64) float64 {
-	return bindLine(r.A, r.B, m)
+	return r.A - r.B*m
 }
 
 func (r *Result) PredictCount(m float64) int {

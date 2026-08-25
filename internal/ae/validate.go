@@ -13,7 +13,7 @@ var (
 
 func (s *EventSet) Validate() error {
 	if s.Len() == 0 {
-		return ErrNoEvents
+		return bindEmptyErr(ErrNoEvents)
 	}
 	if s.AllEqual() {
 		return fmt.Errorf("%w（共 %d 条，幅度均为 %.1f dB）",

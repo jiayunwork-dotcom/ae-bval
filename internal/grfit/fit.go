@@ -51,6 +51,7 @@ func Fit(set *ae.EventSet, p FitParams) (*Result, error) {
 	}
 	res.Method = method
 	res.Credible = res.evaluateCredibility(set)
+	applyStoredB(res)
 	return res, nil
 }
 

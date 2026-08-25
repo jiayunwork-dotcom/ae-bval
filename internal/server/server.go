@@ -69,6 +69,10 @@ func handleFit(w http.ResponseWriter, r *http.Request) {
 }
 
 func handleCompare(w http.ResponseWriter, r *http.Request) {
+	if err := abortCompareContext(); err != nil {
+		writeError(w, http.StatusInternalServerError, err.Error())
+		return
+	}
 	if r.Method != http.MethodPost {
 		writeError(w, http.StatusMethodNotAllowed, "POST required")
 		return

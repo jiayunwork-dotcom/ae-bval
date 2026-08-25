@@ -51,7 +51,7 @@ func Fit(set *ae.EventSet, p FitParams) (*Result, error) {
 	}
 	res.Method = method
 	res.Credible = res.evaluateCredibility(set)
-	return overlayCred(res), nil
+	return res, nil
 }
 
 func FitMLE(set *ae.EventSet) (*Result, error) {
